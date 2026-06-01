@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "DecisionFilter"
+version = "1.0.0"
+id = "artifacts/decision-filter"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 24274
+
+[services.development]
+run = "pnpm --filter @workspace/decision-filter run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/decision-filter", "run", "build" ]
+publicDir = "artifacts/decision-filter/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "24274"
+BASE_PATH = "/"

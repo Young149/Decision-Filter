@@ -1,12 +1,10 @@
 import { Router } from "express";
-import Anthropic from "@anthropic-ai/sdk";
+import { GoogleGenAI } from "@google/genai";
 import { GetQuestionsBody, GetVerdictBody } from "@workspace/api-zod";
 
 const router = Router();
 
-const anthropic = new Anthropic({
-  apiKey: process.env.ANTHROPIC_API_KEY,
-});
+const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
 
 router.post("/decisions/questions", async (req, res) => {
   const parsed = GetQuestionsBody.safeParse(req.body);
@@ -18,13 +16,14 @@ router.post("/decisions/questions", async (req, res) => {
   const { dilemma } = parsed.data;
 
   try {
-    const message = await anthropic.messages.create({
-      model: "claude-sonnet-4-6",
-      max_tokens: 8192,
-      messages: [
+    const response = await ai.models.generateContent({
+      model: "gemini-2.5-flash",
+      contents: [
         {
           role: "user",
-          content: `You are a decisive product recommendation engine. Your job is to ask the minimum number of sharp, clarifying questions (1-3 max) to eliminate bad product fits for a buyer.
+          parts: [
+            {
+              text: `You are a decisive product recommendation engine. Your job is to ask the minimum number of sharp, clarifying questions (1-3 max) to eliminate bad product fits for a buyer.
 
 The user is trying to decide: "${dilemma}"
 
@@ -46,22 +45,22 @@ Rules:
 - Focus on: budget constraints, primary use case priority, existing ecosystem/compatibility, or strong personal preference
 - Do NOT ask what they already stated
 - Return valid JSON only, no extra text`,
+            },
+          ],
         },
       ],
+      config: { responseMimeType: "application/json", maxOutputTokens: 8192 },
     });
 
-    const text = message.content[0].type === "text" ? message.content[0].text : "";
+    const text = response.text ?? "";
     const jsonMatch = text.match(/\{[\s\S]*\}/);
     if (!jsonMatch) {
       res.status(500).json({ error: "Failed to parse AI response" });
       return;
     }
 
-    const parsed2 = JSON.parse(jsonMatch[0]);
-    res.json({
-      dilemma,
-      questions: parsed2.questions,
-    });
+    const data = JSON.parse(jsonMatch[0]);
+    res.json({ dilemma, questions: data.questions });
   } catch (err) {
     req.log.error({ err }, "Failed to get questions");
     res.status(500).json({ error: "Failed to generate questions" });
@@ -82,13 +81,14 @@ router.post("/decisions/verdict", async (req, res) => {
     .join("\n\n");
 
   try {
-    const message = await anthropic.messages.create({
-      model: "claude-sonnet-4-6",
-      max_tokens: 8192,
-      messages: [
+    const response = await ai.models.generateContent({
+      model: "gemini-2.5-flash",
+      contents: [
         {
           role: "user",
-          content: `You are DecisionFilter — the anti-slop verdict engine. Your job: commit to ONE specific product recommendation and never hedge.
+          parts: [
+            {
+              text: `You are DecisionFilter — the anti-slop verdict engine. Your job: commit to ONE specific product recommendation and never hedge.
 
 The user's dilemma: "${dilemma}"
 
@@ -114,11 +114,14 @@ Rules:
 - Tradeoff must be honest and concrete — not a cop-out
 - No hedging language. Be decisive. Be right.
 - Return valid JSON only, no extra text`,
+            },
+          ],
         },
       ],
+      config: { responseMimeType: "application/json", maxOutputTokens: 8192 },
     });
 
-    const text = message.content[0].type === "text" ? message.content[0].text : "";
+    const text = response.text ?? "";
     const jsonMatch = text.match(/\{[\s\S]*\}/);
     if (!jsonMatch) {
       res.status(500).json({ error: "Failed to parse AI response" });

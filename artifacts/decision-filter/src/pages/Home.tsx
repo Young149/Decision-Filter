@@ -241,7 +241,7 @@ export default function Home() {
           </div>
 
           <p style={{ fontFamily: "var(--mono)", fontSize: 9, letterSpacing: "0.12em", color: "var(--ink-faint)", textTransform: "uppercase", display: "flex", alignItems: "center", gap: 6 }}>
-            <span style={{ color: "var(--accent)" }}>✦</span> Powered by Claude · Decisions only
+            <span style={{ color: "var(--accent)" }}>✦</span> Powered by Gemini · Decisions only
           </p>
         </div>
       )}

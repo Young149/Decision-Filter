@@ -10,6 +10,8 @@ servers:
 tags:
   - name: health
     description: Health operations
+  - name: decisions
+    description: Decision filter operations
 paths:
   /healthz:
     get:
@@ -24,6 +26,71 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  /decisions/questions:
+    post:
+      operationId: getQuestions
+      tags: [decisions]
+      summary: Get clarifying questions for a dilemma
+      description: Given a purchase dilemma, returns up to 3 sharp clarifying questions
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/DilemmaInput"
+      responses:
+        "200":
+          description: Clarifying questions
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/QuestionsResponse"
+        "400":
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "500":
+          description: Server error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /decisions/verdict:
+    post:
+      operationId: getVerdict
+      tags: [decisions]
+      summary: Get a decisive product recommendation
+      description: Given a dilemma and answers to clarifying questions, returns one definitive recommendation
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/VerdictInput"
+      responses:
+        "200":
+          description: Decisive verdict
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/VerdictResponse"
+        "400":
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "500":
+          description: Server error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
 components:
   schemas:
     HealthStatus:
@@ -34,3 +101,101 @@ components:
       required:
         - status
 
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+      required:
+        - error
+
+    DilemmaInput:
+      type: object
+      required:
+        - dilemma
+      properties:
+        dilemma:
+          type: string
+          description: The purchase dilemma the user is trying to solve
+          minLength: 5
+
+    Question:
+      type: object
+      required:
+        - id
+        - question
+        - placeholder
+      properties:
+        id:
+          type: string
+        question:
+          type: string
+        placeholder:
+          type: string
+
+    QuestionsResponse:
+      type: object
+      required:
+        - dilemma
+        - questions
+      properties:
+        dilemma:
+          type: string
+        questions:
+          type: array
+          items:
+            $ref: "#/components/schemas/Question"
+
+    AnsweredQuestion:
+      type: object
+      required:
+        - question
+        - answer
+      properties:
+        question:
+          type: string
+        answer:
+          type: string
+
+    VerdictInput:
+      type: object
+      required:
+        - dilemma
+        - answers
+      properties:
+        dilemma:
+          type: string
+        answers:
+          type: array
+          items:
+            $ref: "#/components/schemas/AnsweredQuestion"
+
+    VerdictResponse:
+      type: object
+      required:
+        - dilemma
+        - category
+        - product
+        - tagline
+        - reasons
+        - tradeoff
+      properties:
+        dilemma:
+          type: string
+        category:
+          type: string
+          description: Product category label
+        product:
+          type: string
+          description: The specific product recommendation
+        tagline:
+          type: string
+          description: One-line italic tagline for the product
+        reasons:
+          type: array
+          items:
+            type: string
+          description: 3 reasons why this is the right choice
+        tradeoff:
+          type: string
+          description: The key tradeoff to accept

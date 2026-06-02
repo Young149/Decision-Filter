@@ -170,6 +170,19 @@ components:
           items:
             $ref: "#/components/schemas/AnsweredQuestion"
 
+    Alternative:
+      type: object
+      required:
+        - product
+        - reason
+      properties:
+        product:
+          type: string
+          description: The alternative product that was considered
+        reason:
+          type: string
+          description: Why this alternative was rejected
+
     VerdictResponse:
       type: object
       required:
@@ -179,6 +192,9 @@ components:
         - tagline
         - reasons
         - tradeoff
+        - chosen_because
+        - alternatives
+        - confidence
       properties:
         dilemma:
           type: string
@@ -199,3 +215,16 @@ components:
         tradeoff:
           type: string
           description: The key tradeoff to accept
+        chosen_because:
+          type: string
+          description: One sentence explaining why this product was chosen for the user's specific situation
+        alternatives:
+          type: array
+          items:
+            $ref: "#/components/schemas/Alternative"
+          description: 2 alternatives that were considered and why they were rejected
+        confidence:
+          type: integer
+          minimum: 0
+          maximum: 100
+          description: Decision confidence percentage

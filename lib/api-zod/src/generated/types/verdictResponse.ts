@@ -5,6 +5,7 @@
  * API specification
  * OpenAPI spec version: 0.1.0
  */
+import type { Alternative } from './alternative';
 
 export interface VerdictResponse {
   dilemma: string;
@@ -18,4 +19,14 @@ export interface VerdictResponse {
   reasons: string[];
   /** The key tradeoff to accept */
   tradeoff: string;
+  /** One sentence explaining why this product was chosen for the user's specific situation */
+  chosen_because: string;
+  /** 2 alternatives that were considered and why they were rejected */
+  alternatives: Alternative[];
+  /**
+     * Decision confidence percentage
+     * @minimum 0
+     * @maximum 100
+     */
+  confidence: number;
 }

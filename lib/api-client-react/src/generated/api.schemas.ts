@@ -42,6 +42,13 @@ export interface VerdictInput {
   answers: AnsweredQuestion[];
 }
 
+export interface Alternative {
+  /** The alternative product that was considered */
+  product: string;
+  /** Why this alternative was rejected */
+  reason: string;
+}
+
 export interface VerdictResponse {
   dilemma: string;
   /** Product category label */
@@ -54,5 +61,15 @@ export interface VerdictResponse {
   reasons: string[];
   /** The key tradeoff to accept */
   tradeoff: string;
+  /** One sentence explaining why this product was chosen for the user's specific situation */
+  chosen_because: string;
+  /** 2 alternatives that were considered and why they were rejected */
+  alternatives: Alternative[];
+  /**
+     * Decision confidence percentage
+     * @minimum 0
+     * @maximum 100
+     */
+  confidence: number;
 }
 

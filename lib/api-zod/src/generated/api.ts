@@ -51,13 +51,24 @@ export const GetVerdictBody = zod.object({
 }))
 })
 
+export const getVerdictResponseConfidenceMin = 0;
+export const getVerdictResponseConfidenceMax = 100;
+
+
+
 export const GetVerdictResponse = zod.object({
   "dilemma": zod.string(),
   "category": zod.string().describe('Product category label'),
   "product": zod.string().describe('The specific product recommendation'),
   "tagline": zod.string().describe('One-line italic tagline for the product'),
   "reasons": zod.array(zod.string()).describe('3 reasons why this is the right choice'),
-  "tradeoff": zod.string().describe('The key tradeoff to accept')
+  "tradeoff": zod.string().describe('The key tradeoff to accept'),
+  "chosen_because": zod.string().describe('One sentence explaining why this product was chosen for the user\'s specific situation'),
+  "alternatives": zod.array(zod.object({
+  "product": zod.string().describe('The alternative product that was considered'),
+  "reason": zod.string().describe('Why this alternative was rejected')
+})).describe('2 alternatives that were considered and why they were rejected'),
+  "confidence": zod.number().min(getVerdictResponseConfidenceMin).max(getVerdictResponseConfidenceMax).describe('Decision confidence percentage')
 })
 
 

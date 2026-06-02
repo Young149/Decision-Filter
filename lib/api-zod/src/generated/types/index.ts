@@ -6,6 +6,7 @@
  * OpenAPI spec version: 0.1.0
  */
 
+export * from './alternative';
 export * from './answeredQuestion';
 export * from './dilemmaInput';
 export * from './errorResponse';

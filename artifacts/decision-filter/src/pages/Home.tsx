@@ -9,6 +9,11 @@ interface Question {
   placeholder: string;
 }
 
+interface Alternative {
+  product: string;
+  reason: string;
+}
+
 interface VerdictData {
   dilemma: string;
   category: string;
@@ -16,6 +21,9 @@ interface VerdictData {
   tagline: string;
   reasons: string[];
   tradeoff: string;
+  chosen_because: string;
+  alternatives: Alternative[];
+  confidence: number;
 }
 
 const EXAMPLES = [
@@ -410,16 +418,30 @@ export default function Home() {
               }
             `}</style>
 
-            <p style={{ fontFamily: "var(--mono)", fontSize: 9, letterSpacing: "0.2em", color: "var(--ink-faint)", textTransform: "uppercase", marginBottom: 10 }}>
-              {verdict.category}
+            {/* VERDICT label + product */}
+            <p style={{ fontFamily: "var(--mono)", fontSize: 9, letterSpacing: "0.2em", color: "var(--ink-faint)", textTransform: "uppercase", marginBottom: 6 }}>
+              Verdict · {verdict.category}
             </p>
             <h2 style={{ fontFamily: "var(--serif)", fontSize: 40, fontWeight: 700, color: "var(--ink)", lineHeight: 1.1, marginBottom: 8, letterSpacing: "-0.02em" }}>
               {verdict.product}
             </h2>
-            <p style={{ fontFamily: "var(--serif)", fontSize: 15, fontStyle: "italic", color: "var(--ink-muted)", marginBottom: 28, paddingBottom: 28, borderBottom: "1px solid var(--border)" }}>
+            <p style={{ fontFamily: "var(--serif)", fontSize: 15, fontStyle: "italic", color: "var(--ink-muted)", marginBottom: 20 }}>
               {verdict.tagline}
             </p>
 
+            {/* Chosen because */}
+            <div style={{ background: "var(--surface)", borderRadius: 3, padding: "14px 18px", marginBottom: 28 }}>
+              <p style={{ fontFamily: "var(--mono)", fontSize: 9, letterSpacing: "0.18em", textTransform: "uppercase", color: "var(--ink-muted)", marginBottom: 6 }}>
+                Chosen because
+              </p>
+              <p style={{ fontFamily: "var(--sans)", fontSize: 14, color: "var(--ink)", lineHeight: 1.5, fontWeight: 400 }}>
+                {verdict.chosen_because}
+              </p>
+            </div>
+
+            <div style={{ borderBottom: "1px solid var(--border)", marginBottom: 28 }} />
+
+            {/* Why this choice + Key tradeoff */}
             <div style={{ display: "grid", gridTemplateColumns: "1fr auto", gap: 24, alignItems: "start", marginBottom: 28 }}>
               <div>
                 <p style={{ fontFamily: "var(--mono)", fontSize: 11, letterSpacing: "0.16em", color: "var(--ink)", textTransform: "uppercase", fontWeight: 500, marginBottom: 16 }}>
@@ -439,14 +461,7 @@ export default function Home() {
                 </ul>
               </div>
 
-              <div style={{
-                background: "var(--ink)",
-                color: "var(--bg)",
-                padding: "20px 20px",
-                borderRadius: 3,
-                minWidth: 170,
-                maxWidth: 210,
-              }}>
+              <div style={{ background: "var(--ink)", color: "var(--bg)", padding: "20px", borderRadius: 3, minWidth: 170, maxWidth: 210 }}>
                 <p style={{ fontFamily: "var(--mono)", fontSize: 11, letterSpacing: "0.16em", textTransform: "uppercase", color: "#ffffff", fontWeight: 500, marginBottom: 10 }}>
                   Key Tradeoff
                 </p>
@@ -456,10 +471,47 @@ export default function Home() {
               </div>
             </div>
 
-            <div style={{ borderTop: "1px solid var(--border)", paddingTop: 20, marginTop: 4 }}>
-              <p style={{ fontFamily: "var(--serif)", fontSize: 18, fontStyle: "italic", fontWeight: 700, color: "var(--ink)" }}>
+            {/* Why not alternatives */}
+            {verdict.alternatives && verdict.alternatives.length > 0 && (
+              <div style={{ borderTop: "1px solid var(--border)", paddingTop: 24, marginBottom: 24 }}>
+                <p style={{ fontFamily: "var(--mono)", fontSize: 11, letterSpacing: "0.16em", color: "var(--ink)", textTransform: "uppercase", fontWeight: 500, marginBottom: 16 }}>
+                  Why not alternatives?
+                </p>
+                <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+                  {verdict.alternatives.map((alt, i) => (
+                    <div key={i} style={{ display: "flex", alignItems: "flex-start", gap: 14 }}>
+                      <div style={{ flexShrink: 0, marginTop: 2 }}>
+                        <div style={{ width: 6, height: 6, borderRadius: "50%", border: "1.5px solid var(--ink-faint)", marginTop: 4 }} />
+                      </div>
+                      <div>
+                        <span style={{ fontFamily: "var(--sans)", fontSize: 13, fontWeight: 600, color: "var(--ink)" }}>
+                          {alt.product}
+                        </span>
+                        <span style={{ fontFamily: "var(--sans)", fontSize: 13, color: "var(--ink-muted)", fontWeight: 300 }}>
+                          {" "}— {alt.reason}
+                        </span>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* Decision confidence + Stop researching */}
+            <div style={{ borderTop: "1px solid var(--border)", paddingTop: 20, display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 12 }}>
+              <p style={{ fontFamily: "var(--serif)", fontSize: 18, fontStyle: "italic", fontWeight: 700, color: "var(--ink)", margin: 0 }}>
                 — Stop researching.
               </p>
+              {verdict.confidence != null && (
+                <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+                  <div style={{ width: 80, height: 4, background: "var(--border)", borderRadius: 2, overflow: "hidden" }}>
+                    <div style={{ width: `${verdict.confidence}%`, height: "100%", background: "var(--accent)", borderRadius: 2 }} />
+                  </div>
+                  <span style={{ fontFamily: "var(--mono)", fontSize: 10, letterSpacing: "0.12em", color: "var(--ink-muted)", textTransform: "uppercase" }}>
+                    {verdict.confidence}% confidence
+                  </span>
+                </div>
+              )}
             </div>
           </div>
 

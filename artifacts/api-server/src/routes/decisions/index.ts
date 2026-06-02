@@ -105,13 +105,28 @@ Return a JSON object with exactly this structure:
     "Second reason",
     "Third reason"
   ],
-  "tradeoff": "The main thing they give up or have to accept with this choice (be honest, 1-2 sentences)"
+  "tradeoff": "The main thing they give up or have to accept with this choice (be honest, 1-2 sentences)",
+  "chosen_because": "One sentence directly tied to their answers explaining exactly why this product fits their situation better than anything else",
+  "alternatives": [
+    {
+      "product": "Second-best specific product with model",
+      "reason": "One sentence: the exact reason it lost to the winner for this user's situation"
+    },
+    {
+      "product": "Third-best specific product with model",
+      "reason": "One sentence: the exact reason it was eliminated"
+    }
+  ],
+  "confidence": 85
 }
 
 Rules:
 - Name ONE specific product. No "it depends", no "consider either X or Y"
 - Reasons must be specific to THEIR answers, not generic product facts
 - Tradeoff must be honest and concrete — not a cop-out
+- chosen_because must reference their actual answers, not generic praise
+- alternatives must be real competing products, not vague categories
+- confidence is an integer 70-97 reflecting how cleanly this decision was determined by their answers
 - No hedging language. Be decisive. Be right.
 - Return valid JSON only, no extra text`,
             },
@@ -136,6 +151,9 @@ Rules:
       tagline: verdictData.tagline,
       reasons: verdictData.reasons,
       tradeoff: verdictData.tradeoff,
+      chosen_because: verdictData.chosen_because,
+      alternatives: verdictData.alternatives,
+      confidence: verdictData.confidence,
     });
   } catch (err) {
     req.log.error({ err }, "Failed to get verdict");

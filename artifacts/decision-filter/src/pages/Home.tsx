@@ -142,6 +142,36 @@ export default function Home() {
             Describe what you're trying to buy. We'll ask up to three sharp questions, then commit to <em>one</em> recommendation you can stop second-guessing.
           </p>
 
+          <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 48, flexWrap: "wrap" }}>
+            {["Why this choice", "Key tradeoff", "Stop researching"].map((label, i) => (
+              <span
+                key={label}
+                style={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: 8,
+                  fontFamily: "var(--mono)",
+                  fontSize: 9,
+                  letterSpacing: "0.14em",
+                  textTransform: "uppercase",
+                  color: "var(--ink-muted)",
+                }}
+              >
+                {i > 0 && (
+                  <span style={{ color: "var(--ink-faint)", fontSize: 10 }}>·</span>
+                )}
+                <span style={{
+                  border: "1px solid var(--border)",
+                  borderRadius: 2,
+                  padding: "5px 10px",
+                  background: "var(--surface)",
+                }}>
+                  {label}
+                </span>
+              </span>
+            ))}
+          </div>
+
           <p style={{ fontFamily: "var(--mono)", fontSize: 9, letterSpacing: "0.2em", color: "var(--ink-faint)", textTransform: "uppercase", marginBottom: 14 }}>
             Try one
           </p>

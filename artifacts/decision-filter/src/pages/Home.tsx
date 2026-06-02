@@ -142,36 +142,6 @@ export default function Home() {
             Describe what you're trying to buy. We'll ask up to three sharp questions, then commit to <em>one</em> recommendation you can stop second-guessing.
           </p>
 
-          <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 48, flexWrap: "wrap" }}>
-            {["Why this choice", "Key tradeoff", "Stop researching"].map((label, i) => (
-              <span
-                key={label}
-                style={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  gap: 8,
-                  fontFamily: "var(--mono)",
-                  fontSize: 9,
-                  letterSpacing: "0.14em",
-                  textTransform: "uppercase",
-                  color: "var(--ink-muted)",
-                }}
-              >
-                {i > 0 && (
-                  <span style={{ color: "var(--ink-faint)", fontSize: 10 }}>·</span>
-                )}
-                <span style={{
-                  border: "1px solid var(--border)",
-                  borderRadius: 2,
-                  padding: "5px 10px",
-                  background: "var(--surface)",
-                }}>
-                  {label}
-                </span>
-              </span>
-            ))}
-          </div>
-
           <p style={{ fontFamily: "var(--mono)", fontSize: 9, letterSpacing: "0.2em", color: "var(--ink-faint)", textTransform: "uppercase", marginBottom: 14 }}>
             Try one
           </p>
@@ -452,13 +422,13 @@ export default function Home() {
 
             <div style={{ display: "grid", gridTemplateColumns: "1fr auto", gap: 24, alignItems: "start", marginBottom: 28 }}>
               <div>
-                <p style={{ fontFamily: "var(--mono)", fontSize: 9, letterSpacing: "0.2em", color: "var(--ink-faint)", textTransform: "uppercase", marginBottom: 14 }}>
+                <p style={{ fontFamily: "var(--mono)", fontSize: 11, letterSpacing: "0.16em", color: "var(--ink)", textTransform: "uppercase", fontWeight: 500, marginBottom: 16 }}>
                   Why this choice
                 </p>
-                <ul style={{ listStyle: "none", display: "flex", flexDirection: "column", gap: 10 }}>
+                <ul style={{ listStyle: "none", display: "flex", flexDirection: "column", gap: 12 }}>
                   {verdict.reasons.map((reason, i) => (
                     <li key={i} style={{ display: "flex", alignItems: "flex-start", gap: 12 }}>
-                      <span style={{ fontFamily: "var(--mono)", fontSize: 9, color: "var(--ink-faint)", paddingTop: 2, flexShrink: 0 }}>
+                      <span style={{ fontFamily: "var(--mono)", fontSize: 10, color: "var(--ink-faint)", paddingTop: 2, flexShrink: 0 }}>
                         0{i + 1}
                       </span>
                       <span style={{ fontFamily: "var(--sans)", fontSize: 14, color: "var(--accent)", fontWeight: 500, lineHeight: 1.4 }}>
@@ -472,23 +442,25 @@ export default function Home() {
               <div style={{
                 background: "var(--ink)",
                 color: "var(--bg)",
-                padding: "16px 18px",
+                padding: "20px 20px",
                 borderRadius: 3,
-                minWidth: 160,
-                maxWidth: 200,
+                minWidth: 170,
+                maxWidth: 210,
               }}>
-                <p style={{ fontFamily: "var(--mono)", fontSize: 8, letterSpacing: "0.2em", textTransform: "uppercase", color: "var(--ink-faint)", marginBottom: 8 }}>
+                <p style={{ fontFamily: "var(--mono)", fontSize: 11, letterSpacing: "0.16em", textTransform: "uppercase", color: "#ffffff", fontWeight: 500, marginBottom: 10 }}>
                   Key Tradeoff
                 </p>
-                <p style={{ fontFamily: "var(--sans)", fontSize: 13, color: "var(--bg)", lineHeight: 1.4, fontWeight: 300 }}>
+                <p style={{ fontFamily: "var(--sans)", fontSize: 13, color: "var(--bg)", lineHeight: 1.5, fontWeight: 300 }}>
                   {verdict.tradeoff}
                 </p>
               </div>
             </div>
 
-            <p style={{ fontFamily: "var(--serif)", fontSize: 15, fontStyle: "italic", color: "var(--ink-muted)" }}>
-              — Stop researching.
-            </p>
+            <div style={{ borderTop: "1px solid var(--border)", paddingTop: 20, marginTop: 4 }}>
+              <p style={{ fontFamily: "var(--serif)", fontSize: 18, fontStyle: "italic", fontWeight: 700, color: "var(--ink)" }}>
+                — Stop researching.
+              </p>
+            </div>
           </div>
 
           {/* YOUR TURN */}
